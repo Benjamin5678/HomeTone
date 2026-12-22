@@ -1,0 +1,14 @@
+* ANSI S3.6 / ISO 389-2 Occluded Ear Simulator (IEC 60318-4) 0 dB HL Curve (dB SPL)
+* This tells you what dB SPL on the coupler is considered the 0dB threshold of healthy human hearing
+* Columns: Frequency (Hz) | Magnitude (dB SPL) | Phase (deg)
+125.00	28.00	0.00
+250.00	17.50	0.00
+500.00	9.50	0.00
+750.00	6.00	0.00
+1000.00	5.50	0.00
+1500.00	9.50	0.00
+2000.00	11.50	0.00
+3000.00	13.00	0.00
+4000.00	15.00	0.00
+6000.00	16.00	0.00
+8000.00	15.50	0.00
