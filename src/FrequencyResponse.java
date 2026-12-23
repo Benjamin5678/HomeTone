@@ -12,8 +12,9 @@ import java.util.List;
  * * hz    db     phase
  * 100.0   84.2   -12.4
  * 125.0   85.0    -8.1
+ *
+ * @author Benjamin Hewitt
  */
-
 public class FrequencyResponse {
     private record FREntry(double hz, double db) {}
     private final List<FREntry> FRList;

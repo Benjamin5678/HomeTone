@@ -1,14 +1,29 @@
+import java.io.IOException;
+
 /**
  * Utility for generating calibrated test tones
+ *
+ * @author Benjamin Hewitt
  */
+public class ToneEngine {
+    /** Path to hearing threshold curve */
+    public final static String HLFR_PATH = "Data/0db_HL_IEC60318-4.txt";
 
-public static class ToneEngine {
-    private static FrequencyResponse hlfr;
-    private static FrequencyResponse tdfr;
+    private final FrequencyResponse hlfr;
+    private final FrequencyResponse tdfr;
+    private final double fullScaleSPL;
 
-    public ToneEngine(String tdfrPath) throws IOException, IllegalArgumentException {
-        hlfr = new FrequencyResponse("Data/0db_HL_IEC60318-4.txt");
+    /**
+     * Create a calibrated tone generator
+     * @param tdfrPath path to transducer frequency response file
+     * @param fullScaleSPL how many db SPL is 0dBFS at 1khz?
+     * @throws IOException problem reading file
+     * @throws IllegalArgumentException incorrectly formatted file
+     */
+    public ToneEngine(String tdfrPath, double fullScaleSPL) throws IOException, IllegalArgumentException {
+        hlfr = new FrequencyResponse(HLFR_PATH);
         tdfr = new FrequencyResponse(tdfrPath);
+        this.fullScaleSPL = fullScaleSPL;
     }
 
     /**
@@ -17,7 +32,7 @@ public static class ToneEngine {
      * @param duration in seconds
      * @param dbfs decibels full scale
      */
-    public static void playToneDbfs( double hz, double duration, double dbfs){
+    public void playToneDbfs( double hz, double duration, double dbfs){
         // Convert dBFS to linear amplitude (0.0 to 1.0)
         double amplitude = Math.pow(10.0, dbfs / 20.0);
 
@@ -36,17 +51,16 @@ public static class ToneEngine {
      * @param hz frequency
      * @param duration duration
      * @param dbhl db relative to human hearing threshold
-     * @param fullScaleSPL how many dBSPL is 0dBFS at 1khz
      */
-    public void playToneDbhl ( double hz, double duration, double dbhl, double fullScaleSPL) {
+    public void playToneDbhl ( double hz, double duration, double dbhl) {
         double frDiff = tdfr.getMagnitude(1000) - tdfr.getMagnitude(hz);
         double hlDiff = hlfr.getMagnitude(hz);
         double dbfs = dbhl - fullScaleSPL + frDiff + hlDiff;
         playToneDbfs(hz, duration, dbfs);
     }
-}
 
-void main() throws IOException {
-    ToneEngine te = new ToneEngine("IEM_FRs/LETSHUOER S12.txt");
-    te.playToneDbhl(1000, 0.5, 10, 66);
+    static void main() throws IOException {
+        ToneEngine te = new ToneEngine("IEM_FRs/LETSHUOER S12.txt", 66);
+        te.playToneDbhl(1000, 0.5, 10);
+    }
 }
