@@ -2,7 +2,7 @@
  * Utility for generating calibrated test tones
  */
 
-public class ToneEngine {
+public static class ToneEngine {
     private static FrequencyResponse hlfr;
     private static FrequencyResponse tdfr;
 

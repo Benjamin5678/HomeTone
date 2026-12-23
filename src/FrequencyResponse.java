@@ -15,7 +15,7 @@ import java.util.List;
  */
 
 public class FrequencyResponse {
-    private record FREntry(double hz, double db) {};
+    private record FREntry(double hz, double db) {}
     private final List<FREntry> FRList;
 
     /**
